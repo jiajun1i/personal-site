@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>佳峻 - Explorer, Builder, Thinker</title>
+    <style id="theme-vars">
+:root {
+  --color-outline: #747878;
+  --color-inverse-primary: #c8c6c5;
+  --color-on-background: #1a1c1c;
+  --color-surface-dim: #dadada;
+  --color-on-secondary: #ffffff;
+  --color-background: #f9f9f9;
+  --color-on-error-container: #93000a;
+  --color-outline-variant: #c4c7c7;
+  --color-surface-container-low: #f3f3f4;
+  --color-tertiary-container: #00174b;
+  --color-tertiary: #000000;
+  --color-on-primary-fixed-variant: #474646;
+  --color-surface-container: #eeeeee;
+  --color-error-container: #ffdad6;
+  --color-stark-white: #ffffff;
+  --color-on-primary: #ffffff;
+  --color-primary-fixed: #e5e2e1;
+  --color-on-secondary-container: #fffbff;
+  --color-on-tertiary-container: #497cff;
+  --color-on-surface: #1a1c1c;
+  --color-accent-blue: #2563eb;
+  --color-inverse-on-surface: #f0f1f1;
+  --color-on-tertiary-fixed-variant: #003ea8;
+  --color-inverse-surface: #2f3131;
+  --color-surface-variant: #e2e2e2;
+  --color-on-secondary-fixed: #410005;
+  --color-tertiary-fixed: #dbe1ff;
+  --color-surface-container-highest: #e2e2e2;
+  --color-on-error: #ffffff;
+  --color-primary-dim: #c8c6c5;
+  --color-on-primary-container: #858383;
+  --color-primary: #000000;
+  --color-on-primary-fixed: #1c1b1b;
+  --color-on-tertiary-fixed: #00174b;
+  --color-secondary-container: #db3239;
+  --color-on-tertiary: #ffffff;
+  --color-ink-black: #111111;
+  --color-on-surface-variant: #444748;
+  --color-secondary-fixed-dim: #ffb3ae;
+  --color-accent-red: #ff4d4f;
+  --color-tertiary-fixed-dim: #b4c5ff;
+  --color-surface-container-high: #e8e8e8;
+  --color-secondary: #b71423;
+  --color-secondary-fixed: #ffdad7;
+  --color-surface-container-lowest: #ffffff;
+  --color-primary-container: #1c1b1b;
+  --color-surface-bright: #f9f9f9;
+  --color-surface: #f9f9f9;
+  --color-surface-tint: #5f5e5e;
+  --color-on-secondary-fixed-variant: #930016;
+  --color-error: #ba1a1a;
+
+  --radius-default: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  --spacing-stack-lg: 32px;
+  --spacing-stack-md: 16px;
+  --spacing-container-max: 1280px;
+  --spacing-gutter: 32px;
+  --spacing-stack-sm: 8px;
+  --spacing-section-gap: 160px;
+  --spacing-margin-page: 40px;
+
+  --font-headline-lg: 'Anybody', 'Impact', 'Arial Black', sans-serif;
+  --font-body-md: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-label-caps: 'Space Mono', 'Courier New', Courier, monospace;
+  --font-headline-lg-mobile: 'Anybody', 'Impact', 'Arial Black', sans-serif;
+  --font-headline-md: 'Anybody', 'Impact', 'Arial Black', sans-serif;
+  --font-body-lg: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-hero-name: 'Anybody', 'Impact', 'Arial Black', sans-serif;
+  --font-sticker-text: 'Space Mono', 'Courier New', Courier, monospace;
+
+  --font-size-headline-lg: 64px;
+  --font-size-headline-lg--line-height: 72px;
+  --font-size-headline-lg--letter-spacing: -0.02em;
+  --font-size-headline-lg--font-weight: 900;
+  
+  --font-size-body-md: 16px;
+  --font-size-body-md--line-height: 24px;
+  --font-size-body-md--font-weight: 400;
+
+  --font-size-label-caps: 14px;
+  --font-size-label-caps--line-height: 16px;
+  --font-size-label-caps--letter-spacing: 0.1em;
+  --font-size-label-caps--font-weight: 700;
+
+  --font-size-headline-lg-mobile: 48px;
+  --font-size-headline-lg-mobile--line-height: 52px;
+  --font-size-headline-lg-mobile--font-weight: 900;
+
+  --font-size-headline-md: 32px;
+  --font-size-headline-md--line-height: 40px;
+  --font-size-headline-md--font-weight: 800;
+
+  --font-size-body-lg: 20px;
+  --font-size-body-lg--line-height: 30px;
+  --font-size-body-lg--font-weight: 500;
+
+  --font-size-hero-name: 120px;
+  --font-size-hero-name--line-height: 110px;
+  --font-size-hero-name--letter-spacing: -0.04em;
+  --font-size-hero-name--font-weight: 900;
+
+  --font-size-sticker-text: 12px;
+  --font-size-sticker-text--line-height: 14px;
+  --font-size-sticker-text--font-weight: 500;
+}
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Anybody:wght@400;500;700;800;900&family=Hanken+Grotesk:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+@theme inline {
+  --color-outline: #747878;
+  --color-inverse-primary: #c8c6c5;
+  --color-on-background: #1a1c1c;
+  --color-surface-dim: #dadada;
+  --color-on-secondary: #ffffff;
+  --color-background: #f9f9f9;
+  --color-on-error-container: #93000a;
+  --color-outline-variant: #c4c7c7;
+  --color-surface-container-low: #f3f3f4;
+  --color-tertiary-container: #00174b;
+  --color-tertiary: #000000;
+  --color-on-primary-fixed-variant: #474646;
+  --color-surface-container: #eeeeee;
+  --color-error-container: #ffdad6;
+  --color-stark-white: #ffffff;
+  --color-on-primary: #ffffff;
+  --color-primary-fixed: #e5e2e1;
+  --color-on-secondary-container: #fffbff;
+  --color-on-tertiary-container: #497cff;
+  --color-on-surface: #1a1c1c;
+  --color-accent-blue: #2563eb;
+  --color-inverse-on-surface: #f0f1f1;
+  --color-on-tertiary-fixed-variant: #003ea8;
+  --color-inverse-surface: #2f3131;
+  --color-surface-variant: #e2e2e2;
+  --color-on-secondary-fixed: #410005;
+  --color-tertiary-fixed: #dbe1ff;
+  --color-surface-container-highest: #e2e2e2;
+  --color-on-error: #ffffff;
+  --color-primary-dim: #c8c6c5;
+  --color-on-primary-container: #858383;
+  --color-primary: #000000;
+  --color-on-primary-fixed: #1c1b1b;
+  --color-on-tertiary-fixed: #00174b;
+  --color-secondary-container: #db3239;
+  --color-on-tertiary: #ffffff;
+  --color-ink-black: #111111;
+  --color-on-surface-variant: #444748;
+  --color-secondary-fixed-dim: #ffb3ae;
+  --color-accent-red: #ff4d4f;
+  --color-tertiary-fixed-dim: #b4c5ff;
+  --color-surface-container-high: #e8e8e8;
+  --color-secondary: #b71423;
+  --color-secondary-fixed: #ffdad7;
+  --color-surface-container-lowest: #ffffff;
+  --color-primary-container: #1c1b1b;
+  --color-surface-bright: #f9f9f9;
+  --color-surface: #f9f9f9;
+  --color-surface-tint: #5f5e5e;
+  --color-on-secondary-fixed-variant: #930016;
+  --color-error: #ba1a1a;
+
+  --radius-default: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  --spacing-stack-lg: 32px;
+  --spacing-stack-md: 16px;
+  --spacing-container-max: 1280px;
+  --spacing-gutter: 32px;
+  --spacing-stack-sm: 8px;
+  --spacing-section-gap: 160px;
+  --spacing-margin-page: 40px;
+
+  --font-headline-lg: 'Anybody', 'Impact', 'Arial Black', sans-serif;
+  --font-body-md: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-label-caps: 'Space Mono', 'Courier New', Courier, monospace;
+  --font-headline-lg-mobile: 'Anybody', 'Impact', 'Arial Black', sans-serif;
+  --font-headline-md: 'Anybody', 'Impact', 'Arial Black', sans-serif;
+  --font-body-lg: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-hero-name: 'Anybody', 'Impact', 'Arial Black', sans-serif;
+  --font-sticker-text: 'Space Mono', 'Courier New', Courier, monospace;
+
+  --font-size-headline-lg: 64px;
+  --font-size-headline-lg--line-height: 72px;
+  --font-size-headline-lg--letter-spacing: -0.02em;
+  --font-size-headline-lg--font-weight: 900;
+  
+  --font-size-body-md: 16px;
+  --font-size-body-md--line-height: 24px;
+  --font-size-body-md--font-weight: 400;
+
+  --font-size-label-caps: 14px;
+  --font-size-label-caps--line-height: 16px;
+  --font-size-label-caps--letter-spacing: 0.1em;
+  --font-size-label-caps--font-weight: 700;
+
+  --font-size-headline-lg-mobile: 48px;
+  --font-size-headline-lg-mobile--line-height: 52px;
+  --font-size-headline-lg-mobile--font-weight: 900;
+
+  --font-size-headline-md: 32px;
+  --font-size-headline-md--line-height: 40px;
+  --font-size-headline-md--font-weight: 800;
+
+  --font-size-body-lg: 20px;
+  --font-size-body-lg--line-height: 30px;
+  --font-size-body-lg--font-weight: 500;
+
+  --font-size-hero-name: 120px;
+  --font-size-hero-name--line-height: 110px;
+  --font-size-hero-name--letter-spacing: -0.04em;
+  --font-size-hero-name--font-weight: 900;
+
+  --font-size-sticker-text: 12px;
+  --font-size-sticker-text--line-height: 14px;
+  --font-size-sticker-text--font-weight: 500;
+}
+
+@layer base {
+  body {
+    background: var(--color-background);
+    color: var(--color-on-background);
+  }
+  td, th {
+    break-words: unset;
+    word-break: break-all;
+    word-break: auto-phrase;
+  }
+  th {
+    white-space: nowrap;
+  }
+}
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+      /* Explicit styling overrides to fix editor canvas/Tailwind v4 class mapping bugs */
+      .font-hero-name {
+        font-family: 'Anybody', 'Impact', 'Arial Black', sans-serif;
+        font-weight: 900;
+      }
+      .font-headline-lg {
+        font-family: 'Anybody', 'Impact', 'Arial Black', sans-serif;
+        font-weight: 900;
+      }
+      .font-headline-md {
+        font-family: 'Anybody', 'Impact', 'Arial Black', sans-serif;
+        font-weight: 800;
+      }
+      .font-body-lg {
+        font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-weight: 500;
+      }
+      .font-body-md {
+        font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-weight: 400;
+      }
+      .font-label-caps {
+        font-family: 'Space Mono', 'Courier New', Courier, monospace;
+        font-weight: 700;
+      }
+      .font-sticker-text {
+        font-family: 'Space Mono', 'Courier New', Courier, monospace;
+        font-weight: 500;
+      }
+
+      .text-hero-name {
+        font-size: 48px;
+        line-height: 52px;
+      }
+      .text-headline-lg {
+        font-size: 48px;
+        line-height: 52px;
+        letter-spacing: -0.02em;
+      }
+      .text-headline-lg-mobile {
+        font-size: 48px;
+        line-height: 52px;
+      }
+      .text-headline-md {
+        font-size: 32px;
+        line-height: 40px;
+      }
+      .text-body-lg {
+        font-size: 20px;
+        line-height: 30px;
+      }
+      .text-body-md {
+        font-size: 16px;
+        line-height: 24px;
+      }
+      .text-label-caps {
+        font-size: 14px;
+        line-height: 16px;
+        letter-spacing: 0.1em;
+      }
+      .text-sticker-text {
+        font-size: 12px;
+        line-height: 14px;
+      }
+
+      @media (min-width: 768px) {
+        .md\:text-hero-name {
+          font-size: 120px !important;
+          line-height: 110px !important;
+          letter-spacing: -0.04em !important;
+        }
+        .md\:text-headline-lg {
+          font-size: 64px !important;
+          line-height: 72px !important;
+          letter-spacing: -0.02em !important;
+        }
+        .md\:text-headline-md {
+          font-size: 32px !important;
+          line-height: 40px !important;
+        }
+      }
+
+      /* Explicit Neo-brutalist spacing utility overrides */
+      .max-w-container-max {
+        max-width: 1280px !important;
+      }
+      .px-margin-page {
+        padding-left: 40px !important;
+        padding-right: 40px !important;
+      }
+      .mb-section-gap {
+        margin-bottom: 160px !important;
+      }
+      .gap-gutter {
+        gap: 32px !important;
+      }
+      .gap-stack-md {
+        gap: 16px !important;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased font-body-md overflow-x-hidden selection:bg-accent-red selection:text-stark-white" data-mode="connect">
+<!-- Top Navigation -->
+<nav class="fixed top-0 left-1/2 -translate-x-1/2 z-50 flex items-center justify-center px-10 py-4 bg-stark-white dark:bg-ink-black rounded-full border-[3px] border-primary dark:border-on-primary mx-auto my-6 shadow-[12px_12px_0px_0px_var(--color-ink-black)] hidden md:flex transition-all duration-300"><div class="flex items-center gap-10 font-headline-md text-base font-black uppercase tracking-wider"><a class="nav-link nav-link-logo active font-headline-md font-black text-lg md:text-xl px-4 py-1.5 bg-accent-red text-stark-white border-[3px] border-primary dark:border-on-primary shadow-[4px_4px_0px_0px_var(--color-accent-blue)] dark:shadow-[4px_4px_0px_0px_var(--color-stark-white)] rotate-[-3deg] inline-block mr-2" href="#hero" data-section="hero">佳峻</a><a class="nav-link text-primary dark:text-on-primary" href="#about" data-section="about">关于</a><a class="nav-link text-primary dark:text-on-primary" href="#work" data-section="work">项目</a><a class="nav-link text-primary dark:text-on-primary" href="#thinking" data-section="thinking">思考</a><a class="nav-link text-primary dark:text-on-primary" href="#contact" data-section="contact">联系</a></div></nav>
+<!-- Mobile Nav -->
+<nav class="fixed bottom-0 w-full z-50 flex md:hidden items-center justify-around px-4 py-5 bg-stark-white border-t-[3px] border-ink-black shadow-[0px_-8px_0px_0px_var(--color-ink-black)] font-headline-md uppercase tracking-wider text-xs font-black"><a class="nav-link nav-link-logo active font-headline-md font-black text-sm px-3 py-1 bg-accent-red text-stark-white border-[2px] border-primary dark:border-on-primary shadow-[2.5px_2.5px_0px_0px_var(--color-accent-blue)] dark:shadow-[2.5px_2.5px_0px_0px_var(--color-stark-white)] rotate-[-3deg] inline-block mr-1" href="#hero" data-section="hero">佳峻</a><a class="nav-link text-primary" href="#about" data-section="about">关于</a><a class="nav-link text-primary" href="#work" data-section="work">项目</a><a class="nav-link text-primary" href="#thinking" data-section="thinking">思考</a><a class="nav-link text-primary" href="#contact" data-section="contact">联系</a></nav>
+<main class="w-full max-w-container-max mx-auto px-margin-page pt-[120px] pb-[160px]">
+<!-- Hero Section -->
+<section class="flex flex-col md:flex-row gap-gutter items-center min-h-[716px] mb-24 relative reveal-up is-revealed" id="hero">
+<!-- Left: Typography & Intro -->
+<div class="w-full md:w-[60%] flex flex-col items-start gap-stack-md">
+<div class="inline-flex items-center bg-ink-black text-stark-white px-4 py-2 border-[3px] border-ink-black mb-4 tag-pulse">
+<span class="font-label-caps text-label-caps uppercase tracking-wider">Explorer</span>
+</div>
+<h1 class="font-hero-name text-headline-lg-mobile md:text-hero-name text-ink-black leading-none uppercase mb-2 relative z-10">佳峻</h1>
+<h2 class="font-headline-md text-headline-md text-ink-black mb-6">Idea → Project → Idea</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-8 border-l-[4px] border-accent-blue pl-4">
+                    这是一个展示持续探索、创造和思考的网站。不是简历，不是作品集，<br/>而是一个数字空间。
+                </p>
+<div class="flex flex-wrap gap-4 mt-4">
+<a class="inline-flex items-center justify-center px-8 py-4 bg-accent-red text-stark-white font-label-caps text-label-caps uppercase border-[4px] border-ink-black neo-shadow-sm neo-lift transition-all duration-200 cursor-pointer" href="#work">
+                        浏览项目
+                    </a>
+<a class="inline-flex items-center justify-center px-8 py-4 bg-stark-white text-ink-black font-label-caps text-label-caps uppercase border-[4px] border-ink-black neo-shadow-sm neo-lift transition-all duration-200 cursor-pointer" href="#contact">
+                        联系我
+                    </a>
+</div>
+</div>
+<!-- Right: Image Frame -->
+<div class="w-full md:w-[40%] mt-12 md:mt-0 flex justify-center relative">
+<div class="relative w-[300px] h-[400px] md:w-[400px] md:h-[500px] border-[4px] border-ink-black bg-surface rotate-[2deg] neo-shadow group hover:translate-x-[-8px] hover:translate-y-[-8px] hover:shadow-[16px_16px_0px_0px_var(--color-ink-black)] transition-all duration-300">
+<img alt="Personal Image" class="w-full h-full object-cover" src="./assets/_.png"/>
+<div class="absolute -top-4 -right-4 bg-accent-blue text-stark-white px-3 py-1 font-sticker-text text-sticker-text border-[2px] border-ink-black rotate-[6deg] z-10">
+                        ID: 001
+                    </div>
+<div class="absolute -bottom-6 -left-6 bg-accent-red text-stark-white px-4 py-2 font-sticker-text text-sticker-text border-[2px] border-ink-black rotate-[-4deg] flex items-center gap-2 shadow-[4px_4px_0px_0px_var(--color-ink-black)] tag-pulse z-10">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="m15 12-8.37 8.38a1 1 0 0 1-1.42 0l-1.58-1.58a1 1 0 0 1 0-1.42L12 9"/><path d="m18 8 4 4"/><path d="m21.5 5.5-3-3a1 1 0 0 0-1.4 0L13 6.7a1 1 0 0 0 0 1.4l3 3a1 1 0 0 0 1.4 0L21.5 7a1 1 0 0 0 0-1.5z"/></svg>
+                        BUILDING
+                    </div>
+</div>
+</div>
+</section>
+<!-- Me: Grid of Cards -->
+<section class="mb-section-gap scroll-mt-32 reveal-up is-revealed" id="about">
+<div class="flex items-end justify-between mb-12 border-b-[4px] border-ink-black pb-4">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-ink-black uppercase">Different Versions of Me</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1: GitHub -->
+<div class="bg-stark-white border-[4px] border-ink-black p-6 neo-shadow-sm neo-lift transition-all duration-300 group flex flex-col h-full relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-ink-black text-stark-white px-2 py-1 font-sticker-text text-sticker-text border-l-[4px] border-b-[4px] border-ink-black">CODE</div>
+<div class="mb-4">
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-9 h-9 text-ink-black group-hover:text-accent-blue transition-colors"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+</div>
+<h3 class="font-headline-md text-headline-md text-ink-black mb-2">GitHub</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-6">创意转化为功能原型的地方。开源贡献与个人实验。</p>
+<a class="font-label-caps text-label-caps text-ink-black uppercase underline decoration-2 underline-offset-4 flex items-center gap-1 group-hover:text-accent-blue" href="https://github.com" target="_blank" rel="noopener noreferrer">查看个人主页 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+</div>
+<!-- Card 2: X / Twitter -->
+<div class="bg-surface-variant border-[4px] border-ink-black p-6 neo-shadow-sm neo-lift transition-all duration-300 group flex flex-col h-full relative rotate-[1deg]">
+<div class="absolute top-0 right-0 bg-accent-blue text-stark-white px-2 py-1 font-sticker-text text-sticker-text border-l-[4px] border-b-[4px] border-ink-black">THOUGHTS</div>
+<div class="mb-4">
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-9 h-9 text-ink-black group-hover:text-accent-red transition-colors"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</div>
+<h3 class="font-headline-md text-headline-md text-ink-black mb-2">X</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-6">碎碎念、每日构建日志，以及与数字空间中其他探索者的连接。</p>
+<a class="font-label-caps text-label-caps text-ink-black uppercase underline decoration-2 underline-offset-4 flex items-center gap-1 group-hover:text-accent-red" href="https://x.com" target="_blank" rel="noopener noreferrer">关注 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+</div>
+<!-- Card 3: Blog -->
+<div class="bg-stark-white border-[4px] border-ink-black p-6 neo-shadow-sm neo-lift transition-all duration-300 group flex flex-col h-full relative rotate-[-1deg]">
+<div class="absolute top-0 right-0 bg-accent-red text-stark-white px-2 py-1 font-sticker-text text-sticker-text border-l-[4px] border-b-[4px] border-ink-black">LONGFORM</div>
+<div class="mb-4">
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-9 h-9 text-ink-black group-hover:text-accent-blue transition-colors"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+</div>
+<h3 class="font-headline-md text-headline-md text-ink-black mb-2">Blog</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-6">深度探讨产品策略、技术架构及构建的哲学。</p>
+<a class="font-label-caps text-label-caps text-ink-black uppercase underline decoration-2 underline-offset-4 flex items-center gap-1 group-hover:text-accent-blue" href="#thinking">阅读专栏 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+</div>
+</div>
+</section>
+<!-- Projects Section -->
+<section class="mb-section-gap scroll-mt-32 reveal-up is-revealed" id="work">
+<div class="flex items-end justify-between mb-16 border-b-[4px] border-ink-black pb-4">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-ink-black uppercase">Selected Projects</h2>
+<span class="font-label-caps text-label-caps text-on-surface-variant hidden md:block">04 ITEMS</span>
+</div>
+<div class="flex flex-col gap-24">
+<!-- Project 01 -->
+<article class="flex flex-col md:flex-row gap-8 items-center group neo-lift transition-all duration-300 p-4 border-[4px] border-transparent hover:border-ink-black bg-transparent hover:bg-surface-variant">
+<div class="w-full md:w-1/2 order-2 md:order-1 relative">
+<div class="border-[4px] border-ink-black bg-surface overflow-hidden neo-shadow transition-transform duration-500 relative" style="aspect-ratio: 16/9;">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="./assets/project-01.png" alt="Nexus Protocol"/>
+</div>
+<div class="absolute -top-4 -left-4 bg-accent-blue text-stark-white px-3 py-1 font-sticker-text text-sticker-text border-[2px] border-ink-black rotate-[-6deg] z-10">PRJ-01</div>
+</div>
+<div class="w-full md:w-1/2 order-1 md:order-2 flex flex-col items-start px-0 md:px-8">
+<div class="inline-flex items-center gap-2 bg-stark-white border-[2px] border-ink-black px-3 py-1 mb-4 shadow-[2px_2px_0px_0px_var(--color-ink-black)]">
+<span class="w-2 h-2 rounded-full bg-accent-red animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-ink-black">STATUS: ACTIVE</span>
+</div>
+<h3 class="font-headline-lg text-headline-md md:text-headline-lg text-ink-black mb-4 uppercase leading-tight group-hover:text-accent-blue transition-colors">Nexus Protocol</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 border-l-[3px] border-surface-variant pl-4">用于语义推理的去中心化数据层。旨在架起结构化知识图谱与无序 LLM 输出之间的桥梁。</p>
+<a class="inline-flex items-center justify-center px-6 py-3 bg-stark-white text-ink-black font-label-caps text-label-caps uppercase border-[3px] border-ink-black neo-shadow-sm neo-lift transition-all duration-200" href="#work">探索系统 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="ml-2 w-5 h-5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</div>
+</article>
+<!-- Project 02 -->
+<article class="flex flex-col md:flex-row gap-8 items-center group neo-lift transition-all duration-300 p-4 border-[4px] border-transparent hover:border-ink-black bg-transparent hover:bg-surface-variant">
+<div class="w-full md:w-1/2 flex flex-col items-start px-0 md:px-8">
+<div class="inline-flex items-center gap-2 bg-stark-white border-[2px] border-ink-black px-3 py-1 mb-4 shadow-[2px_2px_0px_0px_var(--color-ink-black)]">
+<span class="w-2 h-2 rounded-full bg-surface-tint"></span>
+<span class="font-label-caps text-label-caps text-ink-black">STATUS: COMPLETED</span>
+</div>
+<h3 class="font-headline-lg text-headline-md md:text-headline-lg text-ink-black mb-4 uppercase leading-tight group-hover:text-accent-red transition-colors">Canvas Block</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 border-r-[3px] border-surface-variant pr-4 md:text-right w-full">一个实验性的可视化编程界面，将 logic 视为带有新丑风样式 and 物理交互的具象物理积木。</p>
+<div class="flex justify-start md:justify-end w-full">
+<a class="inline-flex items-center justify-center px-6 py-3 bg-ink-black text-stark-white font-label-caps text-label-caps uppercase border-[3px] border-ink-black neo-shadow-sm neo-lift transition-all duration-200" href="#work">查看归档 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="ml-2 w-5 h-5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</div>
+</div>
+<div class="w-full md:w-1/2 relative">
+<div class="border-[4px] border-ink-black bg-surface overflow-hidden neo-shadow transition-transform duration-500 relative" style="aspect-ratio: 16/9;">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="./assets/project-02.png" alt="Canvas Block"/>
+</div>
+<div class="absolute -bottom-4 -right-4 bg-accent-red text-stark-white px-3 py-1 font-sticker-text text-sticker-text border-[2px] border-ink-black rotate-[4deg] z-10">PRJ-02</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Thinking Section -->
+<section class="mb-section-gap scroll-mt-32 reveal-up is-revealed" id="thinking">
+<div class="flex items-end justify-between mb-16 border-b-[4px] border-ink-black pb-4">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-ink-black uppercase">Thinking</h2>
+<span class="font-label-caps text-label-caps text-on-surface-variant hidden md:block">EDITORIAL</span>
+</div>
+<div class="flex flex-col md:flex-row gap-gutter">
+<div class="w-full md:w-[60%] flex flex-col gap-6 group neo-lift p-4 border-[4px] border-transparent hover:border-ink-black transition-all">
+<div class="relative border-[4px] border-ink-black bg-surface overflow-hidden neo-shadow mb-4" style="aspect-ratio: 16/9;">
+<img class="w-full h-full object-cover transition-all duration-500" src="./assets/thinking-featured.png" alt="The Architecture of Intent"/>
+<div class="absolute top-4 left-4 bg-accent-blue text-stark-white px-3 py-1 font-sticker-text text-sticker-text border-[2px] border-ink-black rotate-[-2deg] tag-pulse">FEATURED</div>
+</div>
+<div class="flex flex-col gap-4">
+<div class="inline-flex w-max bg-ink-black text-stark-white px-3 py-1 font-label-caps text-label-caps uppercase">AI / PRODUCT</div>
+<h3 class="font-headline-lg text-headline-md text-ink-black leading-tight group-hover:text-accent-blue transition-colors md:text-headline-lg">意图架构：面向大语言模型的设计</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant border-l-[4px] border-accent-blue pl-4">探索在生成式智能时代，我们如何从确定性的 UI 组件转向基于概率的意图驱动界面。</p>
+<a class="font-label-caps text-label-caps text-ink-black uppercase underline decoration-4 underline-offset-8 font-bold hover:text-accent-blue transition-colors" href="#thinking">阅读全文</a>
+</div>
+</div>
+<div class="w-full md:w-[40%] flex flex-col gap-8">
+<div class="flex flex-col gap-6 border-t-[4px] border-ink-black pt-6">
+<div class="flex flex-col gap-2 group p-4 hover:bg-surface-variant transition-colors border-[3px] border-transparent hover:border-ink-black neo-lift">
+<span class="font-label-caps text-label-caps text-accent-red uppercase">Startup</span>
+<h4 class="font-headline-md text-headline-md text-ink-black hover:text-accent-red cursor-pointer transition-colors">MVP 开发的新丑风极简指南</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">为什么剥离繁杂的修饰能带来更好的产品市场契合度。</p>
+</div>
+<div class="flex flex-col gap-2 border-t-[2px] border-surface-variant pt-6 group p-4 hover:bg-surface-variant transition-colors border-[3px] border-transparent hover:border-ink-black neo-lift">
+<span class="font-label-caps text-label-caps text-accent-blue uppercase">Life</span>
+<h4 class="font-headline-md text-headline-md text-ink-black hover:text-accent-blue cursor-pointer transition-colors">超联结世界中的数字极简主义</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">在现代网络噪音中寻找专注力。</p>
+</div>
+<a class="mt-4 inline-flex items-center justify-center px-6 py-3 bg-stark-white text-ink-black font-label-caps text-label-caps uppercase border-[3px] border-ink-black neo-shadow-sm neo-lift transition-all duration-200" href="#thinking">查看全部文章 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="ml-2 w-5 h-5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-ink-black text-stark-white py-12 px-margin-page w-full" id="contact"><div class="max-w-container-max mx-auto py-24 px-margin-page flex flex-col items-center text-center"><h2 class="font-hero-name text-headline-lg-mobile md:text-headline-lg text-stark-white uppercase mb-6 leading-none">Let’s Build Something Interesting.</h2><p class="font-body-lg text-body-lg text-stark-white/80 mb-12">如果你也在探索 AI、产品或创业——欢迎联系。最好的连接，从一个想法开始。</p><div class="flex flex-wrap justify-center gap-6 mb-24"><a class="bg-stark-white text-ink-black px-12 py-4 font-label-caps text-label-caps uppercase border-[4px] border-stark-white shadow-[8px_8px_0px_0px_rgba(255,255,255,0.2)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all duration-200" href="mailto:contact@example.com">Email</a><a class="bg-transparent text-stark-white px-12 py-4 font-label-caps text-label-caps uppercase border-[4px] border-stark-white shadow-[8px_8px_0px_0px_rgba(255,255,255,0.2)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all duration-200" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a><a class="bg-transparent text-stark-white px-12 py-4 font-label-caps text-label-caps uppercase border-[4px] border-stark-white shadow-[8px_8px_0px_0px_rgba(255,255,255,0.2)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all duration-200" href="https://x.com" target="_blank" rel="noopener noreferrer">X</a></div><div class="flex flex-col md:flex-row items-center justify-center gap-8 text-stark-white/60 font-body-lg"><div class="flex gap-4"><span class="">Still Exploring.</span><span class="">Still Building.</span></div><span class="font-label-caps text-sm">© 2024 佳峻</span></div></div></footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-up').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Smooth Scroll for Nav Links
+            document.querySelectorAll('.nav-link, a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href.startsWith('#') && href.length > 1) {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if(target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth'
+                            });
+                        }
+                        
+                        // Update active state immediately on click
+                        if(this.classList.contains('nav-link')) {
+                            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                            this.classList.add('active');
+                        }
+                    }
+                });
+            });
+
+            // Scroll Spy — Auto-highlight nav as user scrolls
+            const spySections = [
+                document.getElementById('hero'),
+                document.getElementById('about'),
+                document.getElementById('work'),
+                document.getElementById('thinking'),
+                document.getElementById('contact')
+            ];
+            const spyLinks = document.querySelectorAll('.nav-link[data-section]');
+
+            const highlightSection = (id) => {
+                spyLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-section') === id) {
+                        link.classList.add('active');
+                    }
+                });
+            };
+
+            const spyObserver = new IntersectionObserver((entries) => {
+                // If we are at the bottom of the page, let scroll listener handle it
+                const isAtBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 50;
+                if (isAtBottom) {
+                    highlightSection('contact');
+                    return;
+                }
+
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        highlightSection(entry.target.id);
+                    }
+                });
+            }, { rootMargin: '-10% 0px -70% 0px', threshold: 0 });
+
+            spySections.forEach(s => { if (s) spyObserver.observe(s); });
+
+            // Scroll fallback for page bottom
+            window.addEventListener('scroll', () => {
+                const isAtBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 50;
+                if (isAtBottom) {
+                    highlightSection('contact');
+                }
+            });
+        });
+    </script>
+    <style>
+        body {
+            background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .neo-shadow {
+            box-shadow: 12px 12px 0px 0px var(--color-ink-black);
+        }
+        .neo-shadow-sm {
+            box-shadow: 8px 8px 0px 0px var(--color-ink-black);
+        }
+        .neo-shadow-lg {
+            box-shadow: 16px 16px 0px 0px var(--color-ink-black);
+        }
+        /* Enhanced Lift Effect */
+        .neo-lift:hover {
+            transform: translate(-8px, -8px);
+            box-shadow: 16px 16px 0px 0px var(--color-ink-black);
+        }
+        .neo-lift:active {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0px 0px var(--color-ink-black);
+        }
+        
+        /* Motion Animations */
+        @keyframes tag-pulse {
+            0%, 100% { opacity: 1; transform: scale(1) rotate(-2deg); }
+            50% { opacity: 0.9; transform: scale(1.05) rotate(-1deg); }
+        }
+        .tag-pulse {
+            animation: tag-pulse 2s ease-in-out infinite;
+        }
+        
+        /* Scroll Reveal Transitions */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Nav Micro-interaction */
+        .nav-link {
+            position: relative;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background-color: var(--color-accent-red);
+            transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-link:hover {
+            transform: translateY(-3px);
+            color: var(--color-accent-red);
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link.active {
+            color: var(--color-accent-red) !important;
+            font-weight: 700;
+        }
+
+        .nav-link-logo::after {
+            display: none !important;
+        }
+        .nav-link-logo:hover {
+            transform: rotate(0deg) translate(-2px, -2px) !important;
+            color: var(--color-stark-white) !important;
+            box-shadow: 6px 6px 0px 0px var(--color-accent-blue) !important;
+        }
+        .dark .nav-link-logo:hover {
+            box-shadow: 6px 6px 0px 0px var(--color-stark-white) !important;
+        }
+        .nav-link-logo.active {
+            color: var(--color-stark-white) !important;
+        }
+        @media (max-width: 767px) {
+            .nav-link-logo:hover {
+                transform: rotate(0deg) translate(-1.5px, -1.5px) !important;
+                box-shadow: 4px 4px 0px 0px var(--color-accent-blue) !important;
+            }
+            .dark .nav-link-logo:hover {
+                box-shadow: 4px 4px 0px 0px var(--color-stark-white) !important;
+            }
+        }
+
+        a:focus-visible, button:focus-visible, [role="button"]:focus-visible, input:focus-visible, textarea:focus-visible {
+            outline: 3px solid var(--color-accent-blue) !important;
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .tag-pulse, .reveal-up, .nav-link, .neo-lift, .neo-lift:hover, .neo-lift:active {
+                animation: none !important;
+                transition: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+            .nav-link::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</body>
+</html>
